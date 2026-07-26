@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ethos AI — Project Proposal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#10243a;--muted:#5e6f7f;--paper:#f7f9f8;--white:#fff;--line:#dfe7e5;
+  --teal:#0b8f87;--teal2:#1eb7a5;--mint:#dff5ef;--blue:#2767d7;--blue2:#dce9ff;
+  --amber:#edae3c;--amber2:#fff2d5;--red:#d75252;--red2:#fde7e7;--navy:#0b2034;
+}
+*{box-sizing:border-box} html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#081521;color:var(--ink);font-family:Manrope,system-ui,sans-serif}
+button{font:inherit}.deck{width:100%;height:100%;position:relative}.slide{display:none;position:absolute;inset:0;background:var(--paper);padding:5vh 6vw 9vh;overflow:hidden}.slide.active{display:flex;flex-direction:column}.slide.dark{background:var(--navy);color:white}.slide.soft{background:#eef5f3}.slide::after{content:"";position:absolute;inset:auto 0 0 0;height:5px;background:linear-gradient(90deg,var(--teal),var(--blue),var(--amber))}.dark::after{background:linear-gradient(90deg,var(--teal2),#6db6ff,var(--amber))}
+.grid-bg{background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:34px 34px}
+.eyebrow{font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.14em;font-size:clamp(.64rem,.8vw,.86rem);font-weight:600;color:var(--teal);margin-bottom:1.2vh}.dark .eyebrow{color:#56dcc9}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(2.6rem,5.8vw,6.2rem);line-height:.94;letter-spacing:-.055em;font-weight:800}h2{font-size:clamp(2rem,3.7vw,4.4rem);line-height:1.02;letter-spacing:-.042em;font-weight:800;max-width:1150px}h3{font-size:clamp(1rem,1.45vw,1.6rem);line-height:1.2;font-weight:750}.lede{font-size:clamp(1rem,1.45vw,1.55rem);line-height:1.55;color:var(--muted);max-width:900px}.dark .lede{color:#bdcbd4}.accent{color:var(--teal)}.dark .accent{color:#5fe0ce}.mono{font-family:'IBM Plex Mono',monospace}.strong{font-weight:800}.small{font-size:clamp(.68rem,.82vw,.9rem);line-height:1.45}.tiny{font-size:clamp(.58rem,.7vw,.78rem);line-height:1.35}.muted{color:var(--muted)}.dark .muted{color:#9fb1bf}
+.topline{display:flex;align-items:center;justify-content:space-between;margin-bottom:2vh}.section-id{font-family:'IBM Plex Mono',monospace;color:#7a8b99;font-size:.78rem;letter-spacing:.08em}.dark .section-id{color:#9cb0bf}.brand{font-size:.85rem;font-weight:800;letter-spacing:-.02em}.brand b{color:var(--teal2)}
+.title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:4vw}.title-row h2{max-width:1000px}.divider{height:1px;background:var(--line);margin:2.1vh 0 2.6vh}.dark .divider{background:rgba(255,255,255,.14)}
+.cards{display:grid;gap:1.2vw}.c2{grid-template-columns:repeat(2,1fr)}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:1.25vw;min-height:0}.dark .card{background:rgba(255,255,255,.065);border-color:rgba(255,255,255,.14);color:white}.card.tint{background:var(--mint);border-color:#b9e6dc}.card.blue{background:var(--blue2);border-color:#bfd3fa}.card.amber{background:var(--amber2);border-color:#f1d595}.card.red{background:var(--red2);border-color:#efc1c1}.card h3{margin-bottom:.7vh}.card p,.card li{font-size:clamp(.75rem,.92vw,1rem);line-height:1.48;color:var(--muted)}.dark .card p,.dark .card li{color:#c2cfd8}.card ul{padding-left:1.15em;margin:.4vh 0 0}.card li{margin:.35vh 0}.icon{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--mint);color:var(--teal);font-weight:800;margin-bottom:1vh}.blue .icon{background:white;color:var(--blue)}.amber .icon{background:white;color:#b97800}.red .icon{background:white;color:var(--red)}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25vw;margin-top:3vh}.kpi{border-top:4px solid var(--teal);padding-top:1.1vh}.kpi.blue-k{border-color:var(--blue)}.kpi.amber-k{border-color:var(--amber)}.kpi.red-k{border-color:var(--red)}.kpi .num{font-size:clamp(1.8rem,3.2vw,3.8rem);font-weight:800;letter-spacing:-.055em;line-height:1}.kpi .label{font-size:clamp(.7rem,.88vw,.95rem);color:var(--muted);margin-top:.7vh;line-height:1.4}.dark .kpi .label{color:#bbcad4}
+.pill{display:inline-flex;align-items:center;gap:.45em;padding:.48em .75em;border-radius:999px;background:var(--mint);color:#07695f;font-size:clamp(.62rem,.72vw,.82rem);font-weight:700}.pill.bluep{background:var(--blue2);color:#174da6}.pill.amberp{background:var(--amber2);color:#986200}.pill.redp{background:var(--red2);color:#a63030}.dark .pill{background:rgba(95,224,206,.12);color:#6ee8d7;border:1px solid rgba(110,232,215,.25)}
+.flow{display:flex;align-items:stretch;gap:.8vw;margin-top:2.8vh}.step{flex:1;position:relative;background:white;border:1px solid var(--line);border-radius:14px;padding:1vw}.step:not(:last-child)::after{content:"→";position:absolute;right:-.72vw;top:42%;z-index:3;color:var(--teal);font-weight:800;background:var(--paper);padding:0 .12vw}.dark .step:not(:last-child)::after{background:var(--navy)}.step .n{font-family:'IBM Plex Mono',monospace;color:var(--teal);font-size:.72rem;margin-bottom:.55vh}.step h3{font-size:clamp(.82rem,1.05vw,1.12rem);margin-bottom:.45vh}.step p{font-size:clamp(.65rem,.78vw,.86rem);line-height:1.4;color:var(--muted)}
+.table{width:100%;border-collapse:separate;border-spacing:0;font-size:clamp(.66rem,.78vw,.86rem);margin-top:1.5vh;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:white}.table th{background:#eaf1ef;text-align:left;padding:.75vw;font-size:.7em;text-transform:uppercase;letter-spacing:.08em;color:#506574}.table td{padding:.72vw;border-top:1px solid var(--line);vertical-align:top}.table td+td,.table th+th{border-left:1px solid var(--line)}
+.quote{font-size:clamp(1.25rem,2vw,2.25rem);line-height:1.34;letter-spacing:-.025em;font-weight:650;max-width:1100px}.source{position:absolute;left:6vw;right:15vw;bottom:2.8vh;font-size:clamp(.54rem,.63vw,.72rem);color:#71818d}.dark .source{color:#8ea3b2}.source a{color:inherit;text-decoration:underline;text-decoration-color:rgba(113,129,141,.5);text-underline-offset:2px}.dark .source a{color:#adc2d0}
+.notice{display:flex;gap:.8vw;align-items:flex-start;padding:1vw 1.2vw;border-radius:12px;background:#fff7e7;border:1px solid #f2d692;color:#7e5610}.notice strong{color:#6e4800}.notice p{font-size:clamp(.68rem,.84vw,.94rem);line-height:1.42}
+.scope-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4vw}.scope{border-radius:16px;padding:1.4vw;border:1px solid var(--line);background:white}.scope.in{border-top:5px solid var(--teal)}.scope.out{border-top:5px solid var(--red)}.scope ul{columns:2;column-gap:2vw;padding-left:1.15em}.scope li{font-size:clamp(.68rem,.83vw,.92rem);color:var(--muted);margin:.5vh 0;break-inside:avoid}
+.role-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2vw}.role{padding:1.2vw;border-radius:15px;background:white;border:1px solid var(--line)}.role-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:.9vh}.role .avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:white;background:var(--teal);font-weight:800}.role:nth-child(2) .avatar{background:var(--blue)}.role:nth-child(3) .avatar{background:#b97800}.role ul{margin:0;padding-left:1.15em}.role li{font-size:clamp(.68rem,.82vw,.92rem);line-height:1.4;margin:.35vh 0;color:var(--muted)}
+svg{max-width:100%;height:auto}.diagram-wrap{margin-top:1.6vh;flex:1;min-height:0;display:flex;align-items:center;justify-content:center}.diagram{width:100%;max-height:63vh}.svg-box{fill:#fff;stroke:#cbd8d5;stroke-width:2}.svg-teal{fill:#e1f5f0;stroke:#62baa9}.svg-blue{fill:#e6efff;stroke:#77a2ed}.svg-amber{fill:#fff1d6;stroke:#e1b34d}.svg-red{fill:#fde8e8;stroke:#df7b7b}.svg-dark{fill:#17324b;stroke:#41627d}.svg-title{font:700 18px Manrope, sans-serif;fill:#10243a}.svg-text{font:500 13px Manrope, sans-serif;fill:#536879}.svg-small{font:600 11px 'IBM Plex Mono', monospace;fill:#647987}.svg-white{fill:#fff}.svg-line{stroke:#7e9a96;stroke-width:2;fill:none;marker-end:url(#arrow)}.svg-line-blue{stroke:#4779cf;stroke-width:2;fill:none;marker-end:url(#arrowBlue)}.svg-dash{stroke-dasharray:7 6}
+.arch{display:grid;grid-template-rows:auto auto auto auto;gap:1vh;margin-top:1.6vh}.layer{display:grid;grid-template-columns:150px 1fr;gap:1vw;align-items:stretch}.layer-label{border-radius:12px;display:grid;place-items:center;font-family:'IBM Plex Mono',monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;background:var(--navy);color:white;padding:.7vw}.layer-body{display:grid;grid-template-columns:repeat(4,1fr);gap:.7vw}.node{border-radius:11px;border:1px solid var(--line);background:white;padding:.7vw;text-align:center;font-size:clamp(.63rem,.75vw,.84rem);font-weight:700;display:grid;place-items:center;min-height:6vh}.node.teal{background:var(--mint);border-color:#a9ded3}.node.blue{background:var(--blue2);border-color:#bdd3fb}.node.amber{background:var(--amber2);border-color:#ecd194}.node.darkn{background:#17324b;color:white;border-color:#31536e}
+.pipeline{display:flex;align-items:stretch;gap:.72vw;margin-top:2.4vh}.pipe{flex:1;border-radius:14px;padding:1vw;background:white;border:1px solid var(--line);position:relative}.pipe:not(:last-child)::after{content:"›";position:absolute;right:-.63vw;top:35%;font-size:2rem;color:#7b9792;z-index:2}.pipe .pnum{font-family:'IBM Plex Mono',monospace;color:var(--teal);font-size:.7rem}.pipe h3{font-size:clamp(.8rem,1vw,1.05rem);margin:.45vh 0}.pipe p{font-size:clamp(.61rem,.72vw,.8rem);color:var(--muted);line-height:1.38}
+.stack-grid{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:1.2vw;margin-top:2vh}.stack-col{background:white;border:1px solid var(--line);border-radius:15px;padding:1.1vw}.stack-col h3{padding-bottom:.7vh;border-bottom:1px solid var(--line);margin-bottom:.8vh}.tech{display:flex;align-items:flex-start;gap:.65vw;padding:.54vh 0}.tech-dot{width:9px;height:9px;border-radius:50%;background:var(--teal);margin-top:.45em;flex:none}.tech b{font-size:clamp(.68rem,.82vw,.9rem)}.tech span{display:block;font-size:clamp(.6rem,.72vw,.8rem);color:var(--muted);line-height:1.35}
+.timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:1vw;margin-top:2.3vh}.phase{border-top:5px solid var(--teal);background:white;border-radius:0 0 14px 14px;padding:1vw;border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.phase:nth-child(2){border-color:var(--blue)}.phase:nth-child(3){border-top-color:var(--amber)}.phase:nth-child(4){border-top-color:#8468d8}.phase:nth-child(5){border-top-color:var(--red)}.phase .week{font-family:'IBM Plex Mono',monospace;font-size:.65rem;color:var(--muted)}.phase h3{font-size:clamp(.8rem,1vw,1.08rem);margin:.45vh 0}.phase p{font-size:clamp(.62rem,.75vw,.82rem);line-height:1.4;color:var(--muted)}
+.member-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:1.2vw;margin-top:2vh}.member{grid-column:span 2;display:flex;gap:1vw;align-items:center;padding:1.1vw;border:1px solid #c6d8d3;border-radius:15px;background:rgba(255,255,255,.88)}.member:nth-child(4){grid-column:2/span 2}.member:nth-child(5){grid-column:4/span 2}.member .initial{width:48px;height:48px;border-radius:12px;background:var(--navy);color:white;display:grid;place-items:center;font-weight:800}.member .name{font-weight:800}.member .role-name{font-size:.78rem;color:var(--muted);margin-top:.2vh}
+.toc{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2vh 2vw;margin-top:2vh;max-width:1100px}.toc-item{display:flex;align-items:center;gap:1vw;padding:.8vw 0;border-bottom:1px solid var(--line)}.toc-num{font-family:'IBM Plex Mono',monospace;color:var(--teal);font-weight:600}.toc-text{font-size:clamp(.82rem,1.08vw,1.18rem);font-weight:700}
+.hero-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:5vw;align-items:center;height:100%}.hero-mark{width:min(30vw,420px);aspect-ratio:1;border-radius:38px;background:linear-gradient(145deg,#11314c,#092139);border:1px solid rgba(255,255,255,.12);display:grid;place-items:center;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.25)}.hero-mark::before{content:"VERIFY\A BEFORE\A YOU PAY";white-space:pre;font-family:'IBM Plex Mono',monospace;font-size:clamp(1rem,2vw,2rem);font-weight:600;letter-spacing:.08em;color:#a9f0e5;line-height:1.35;position:absolute;left:8%;bottom:8%}.doc-shield{width:46%;height:54%;border:4px solid #56dcc9;border-radius:16px;position:absolute;right:12%;top:10%}.doc-shield::before{content:"";position:absolute;left:14%;right:14%;top:20%;height:4px;background:#56dcc9;box-shadow:0 17px 0 #56dcc9,0 34px 0 #56dcc9}.doc-shield::after{content:"✓";position:absolute;right:-18%;bottom:-22%;width:43%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--amber);color:#15283c;font-size:2.4rem;font-weight:900;border:6px solid #0b2034}
+.case-band{display:grid;grid-template-columns:.72fr 1.28fr;gap:2vw;align-items:center;background:var(--navy);color:white;border-radius:18px;padding:1.4vw 1.7vw;margin-top:1.6vh}.case-band .big{font-size:clamp(2rem,4vw,4.4rem);line-height:1;font-weight:800;color:#74e4d5;letter-spacing:-.05em}.case-band p{font-size:clamp(.75rem,.95vw,1.05rem);color:#c6d4dd;line-height:1.5}
+.revenue-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:1.4vw;margin-top:2vh}.price-list{display:grid;gap:.8vh}.price{display:grid;grid-template-columns:120px 1fr;gap:1vw;align-items:center;background:white;border:1px solid var(--line);border-radius:12px;padding:.8vw}.price .amount{font-size:clamp(1rem,1.5vw,1.6rem);font-weight:800;color:var(--teal)}.price p{font-size:clamp(.65rem,.78vw,.86rem);color:var(--muted)}
+.source-list{display:grid;gap:.8vh;margin-top:1.6vh}.source-item{display:grid;grid-template-columns:45px 1fr auto;gap:1vw;align-items:center;padding:.85vw 1vw;background:white;border:1px solid var(--line);border-radius:12px}.source-item .sn{font-family:'IBM Plex Mono',monospace;color:var(--teal);font-weight:600}.source-item a{font-size:clamp(.66rem,.8vw,.9rem);font-weight:700;color:var(--ink);text-decoration:none}.source-item .date{font-size:.68rem;color:var(--muted)}
+.nav{position:fixed;left:0;right:0;bottom:0;height:7vh;z-index:10;display:flex;align-items:center;justify-content:center;pointer-events:none}.dots{display:flex;gap:6px;max-width:60vw;flex-wrap:wrap;justify-content:center;pointer-events:auto}.dot{width:7px;height:7px;border:1px solid rgba(255,255,255,.55);border-radius:50%;background:rgba(87,105,118,.6);padding:0;cursor:pointer}.dot.active{background:#5fe0ce;transform:scale(1.35)}.controls{position:fixed;right:2.2vw;bottom:1.7vh;display:flex;gap:.55vw;z-index:12}.ctrl{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.26);background:rgba(10,26,41,.84);color:white;cursor:pointer;display:grid;place-items:center;font-size:1.1rem}.counter{position:fixed;left:2.2vw;bottom:2.2vh;color:rgba(255,255,255,.8);font:500 .72rem 'IBM Plex Mono',monospace;z-index:12;background:rgba(10,26,41,.84);border:1px solid rgba(255,255,255,.18);padding:.42rem .65rem;border-radius:999px}
+@media(max-width:900px){.slide{padding:4vh 5vw 10vh}.hero-layout{grid-template-columns:1fr}.hero-mark{display:none}.c4,.kpi-grid{grid-template-columns:repeat(2,1fr)}.c3,.role-grid,.stack-grid{grid-template-columns:1fr 1fr}.scope ul{columns:1}.flow,.pipeline{display:grid;grid-template-columns:repeat(2,1fr)}.step::after,.pipe::after{display:none}.timeline{grid-template-columns:repeat(3,1fr)}.layer{grid-template-columns:100px 1fr}.layer-body{grid-template-columns:repeat(2,1fr)}.source{right:6vw}.revenue-grid{grid-template-columns:1fr}.diagram{max-height:58vh}}
+@media(max-width:600px){.c2,.c3,.c4,.kpi-grid,.role-grid,.member-grid,.toc,.scope-grid,.stack-grid{grid-template-columns:1fr}.member{grid-column:1!important}.slide{overflow:auto}.source{position:static;margin-top:1vh}.nav{display:none}.controls{right:4vw}.counter{left:4vw}.timeline{grid-template-columns:1fr 1fr}.flow,.pipeline{grid-template-columns:1fr 1fr}.card p,.card li{font-size:.78rem}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<style>
+.ha-img-placeholder{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;background:#f4f4f5;border:1px dashed #d4d4d8;border-radius:8px;color:#71717a;font-size:12px;font-family:system-ui,sans-serif;min-height:80px;padding:16px;box-sizing:border-box;animation:ha-img-pulse 1.5s ease-in-out infinite}
+.ha-img-placeholder.ha-failed{animation:none;opacity:.7}
+@keyframes ha-img-pulse{0%,100%{opacity:1}50%{opacity:.5}}
+@media(prefers-color-scheme:dark){.ha-img-placeholder{background:#27272a;border-color:#3f3f46;color:#a1a1aa}}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<section class="slide dark grid-bg active">
+  <div class="hero-layout">
+    <div>
+      <div class="eyebrow">CSE Project Proposal · Team Inception</div>
+      <h1>Ethos<br><span class="accent">AI</span></h1>
+      <p class="lede" style="margin-top:2.5vh">A trust and application-management platform for Bangladeshi students using study-abroad consultancies.</p>
+      <div style="display:flex;gap:.7vw;flex-wrap:wrap;margin-top:3vh">
+        <span class="pill">Verify consultancies</span><span class="pill">Analyze offer letters</span><span class="pill">Pay by milestone</span>
+      </div>
+      <p class="tiny muted" style="margin-top:4vh">Prepared by Team Inception · July 2026</p>
+    </div>
+    <div class="hero-mark"><div class="doc-shield"></div></div>
+  </div>
+</section>
+
+<section class="slide soft">
+  <div class="topline"><span class="brand">Ethos <b>AI</b></span><span class="section-id">01 / TEAM</span></div>
+  <div class="eyebrow">Project identity</div>
+  <h2>Team Inception</h2>
+  <div class="member-grid">
+    <div class="member"><div class="initial">PA</div><div><div class="name">Parvez Ahmed Tasin</div><div class="role-name">ID: 0112230580</div></div></div>
+    <div class="member"><div class="initial">JF</div><div><div class="name">Jannatul Ferdous</div><div class="role-name">ID: 0112230800</div></div></div>
+    <div class="member"><div class="initial">SG</div><div><div class="name">Sourav Kumar Ghosh</div><div class="role-name">ID: 0112230632</div></div></div>
+    <div class="member"><div class="initial">SP</div><div><div class="name">Sudip Kumar Paul</div><div class="role-name">ID: 0112230630</div></div></div>
+    <div class="member"><div class="initial">TA</div><div><div class="name">Tasfa</div><div class="role-name">ID: 0112330462</div></div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="topline"><span class="brand">Ethos <b>AI</b></span><span class="section-id">02 / CONTENTS</span></div>
+  <div class="eyebrow">Presentation map</div><h2>Table of contents</h2>
+  <div class="toc">
+    <div class="toc-item"><span class="toc-num">01</span><span class="toc-text">Problem & motivation</span></div>
+    <div class="toc-item"><span class="toc-num">02</span><span class="toc-text">Solution & scope</span></div>
+    <div class="toc-item"><span class="toc-num">03</span><span class="toc-text">Users & workflow</span></div>
+    <div class="toc-item"><span class="toc-num">04</span><span class="toc-text">Sequence & data flow</span></div>
+    <div class="toc-item"><span class="toc-num">05</span><span class="toc-text">Architecture & ERD</span></div>
+    <div class="toc-item"><span class="toc-num">06</span><span class="toc-text">AI verification pipeline</span></div>
+    <div class="toc-item"><span class="toc-num">07</span><span class="toc-text">Tech stack & DevOps</span></div>
+    <div class="toc-item"><span class="toc-num">08</span><span class="toc-text">Roadmap & evaluation</span></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="topline"><span class="brand">Ethos <b>AI</b></span><span class="section-id">03 / PROBLEM</span></div>
+  <div class="eyebrow">Grounded Bangladesh context</div><h2>An important journey is managed inside an <span class="accent">accountability gap.</span></h2>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="num">52,799</div><div class="label">Bangladeshis reported studying abroad in 2023</div></div>
+    <div class="kpi blue-k"><div class="num">70–90K</div><div class="label">Students reportedly consult agencies each year</div></div>
+    <div class="kpi amber-k"><div class="num">No mandatory</div><div class="label">licensing system specifically for overseas-education consultancies</div></div>
+    <div class="kpi red-k"><div class="num">৳20–50K</div><div class="label">typical consultancy fees, before hidden extras</div></div>
+  </div>
+  <div class="divider"></div>
+  <p class="quote">Students must judge agency credibility, university relationships, programme quality, fees and refund promises—often from marketing claims and verbal assurances.</p>
+  <div class="source">Source: <a target="_blank" rel="noopener noreferrer" href="https://thefinancialexpress.com.bd/education/article/whore-monitoring-the-consultancies-sending-students-abroad">The Financial Express, “Who're monitoring the consultancies sending students abroad?”, 16 Nov 2025</a>.</div>
+</section>
+
+<section class="slide dark grid-bg">
+  <div class="topline"><span class="brand">Ethos <b>AI</b></span><span class="section-id">04 / EVIDENCE</span></div>
+  <div class="eyebrow">The cost of misplaced trust</div><h2>Fraud is not theoretical.<br>It is <span class="accent">documented.</span></h2>
+  <div class="case-band">
+    <div><div class="big">৳18.29 cr</div><div class="tiny muted" style="margin-top:.7vh">claimed loss in one CID case</div></div>
+    <p>The Business Standard reported CID allegations involving counterfeit offer letters, misleading advertisements and false overseas-education promises. CID had received 141 formal complaints; investigators suspected the real victim count could exceed 500.</p>
+  </div>
+  <div class="cards c3" style="margin-top:1.5vh">
+    <div class="card"><h3>Document risk</h3><p>Counterfeit offer letters and unverifiable university claims can look convincing to families.</p></div>
+    <div class="card"><h3>Payment risk</h3><p>Large upfront payments leave students exposed before meaningful work is completed.</p></div>
+    <div class="card"><h3>Refund risk</h3><p>When a process fails, evidence is scattered across receipts, chats, calls and paper agreements.</p></div>
+  </div>
+  <div class="source">Sources: <a target="_blank" rel="noopener noreferrer" href="https://www.tbsnews.net/bangladesh/corruption/bsb-global-network-accused-tk18cr-embezzlement-overseas-education-scam-1135741">The Business Standard, 7 May 2025</a>; corroborating case coverage: <a target="_blank" rel="noopener noreferrer" href="https://en.prothomalo.com/bangladesh/crime-and-law/9cyie6awdx">Prothom Alo, 15 Jul 2025</a>. Allegations remain subject to legal process.</div>
+</section>
+
+<section class="slide soft">
+  <div class="topline"><span class="brand">Ethos <b>AI</b></span><span class="section-id">05 / MOTIVATION</span></div>
+  <div class="eyebrow">Why Ethos AI</div><h2>Make trust <span class="accent">verifiable, staged and auditable.</span></h2>
+  <div class="cards c4" style="margin-top:2.2vh">
+    <div class="card tint"><div class="icon">V</div><h3>Verify before paying</h3><p>Cross-check identity, claimed partnerships, offer letters and programme information.</p></div>
+    <div class="card blue"><div class="icon">৳</div><h3>Reduce upfront exposure</h3><p>Tie consultancy payments to agreed deliverables through an external regulated escrow partner.</p></div>
+    <div class="card amber"><div class="icon">T</div><h3>Track the journey</h3><p>Give students and parents a single timeline for documents, deadlines and application status.</p></div>
+    <div class="card red"><div class="icon">E</div><h3>Preserve evidence</h3><p>Turn receipts, messages, reports and milestones into a structured dispute package.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="topline"><span class="brand">Ethos <b>AI</b></span><span class="section-id">06 / PERSONAS</span></div>
+  <div class="eyebrow">Who has the problem?</div><h2>Three users, one shared need: <span class="accent">accountable progress.</span></h2>
+  <div class="role-grid" style="margin-top:2.2vh">
+    <div class="role"><div class="role-head"><h3>Student / Parent</h3><div class="avatar">S</div></div><ul><li>Compare consultancies and fees</li><li>Verify documents and programme claims</li><li>Track deadlines and milestones</li><li>Receive simple Bangla summaries</li></ul></div>
+    <div class="role"><div class="role-head"><h3>Consultancy</h3><div class="avatar">C</div></div><ul><li>Publish transparent services and terms</li><li>Respond to verification requests</li><li>Submit milestone evidence</li><li>Build a credible performance history</li></ul></div>
+    <div class="role"><div class="role-head"><h3>Review / Operations</h3><div class="avatar">R</div></div><ul><li>Review ambiguous AI flags</li><li>Verify submitted evidence</li><li>Moderate profiles and disputes</li><li>Maintain source and rule quality</li></ul></div>
+  </div>
+</section>
+
+<section class="slide soft">
+  <div class="topline"><span class="brand">Ethos <b>AI</b></span><span class="section-id">07 / SOLUTION</span></div>
+  <div class="eyebrow">Proposed platform</div><h2>A consumer trust layer for the <span class="accent">entire consultancy journey.</span></h2>
+  <div class="flow">
+    <div class="step"><div class="n">01</div><h3>Discover</h3><p>Search verified profiles; compare services, fees and refund conditions.</p></div>
+    <div class="step"><div class="n">02</div><h3>Check</h3><p>Upload offer letters and partnership evidence for source-backed analysis.</p></div>
+    <div class="step"><div class="n">03</div><h3>Contract</h3><p>Agree on deliverables, timelines, refund rules and milestone amounts.</p></div>
+    <div class="step"><div class="n">04</div><h3>Track</h3><p>Manage application stages, tasks, files, deadlines and conversations.</p></div>
+    <div class="step"><div class="n">05</div><h3>Pay</h3><p>Deposit with a regulated escrow partner; release only after approval.</p></div>
+    <div class="step"><div class="n">06</div><h3>Resolve</h3><p>Generate a time-stamped evidence bundle if a refund or dispute occurs.</p></div>
+  </div>
+  <div class="cards c3" style="margin-top:1.5vh">
+    <div class="card"><h3>Verification report</h3><p>Source links, extracted facts, inconsistencies, confidence and reviewer decision.</p></div>
+    <div class="card"><h3>Parent digest</h3><p>Plain-Bangla summary of completed work, pending tasks, fees and next deadline.</p></div>
+    <div class="card"><h3>Trust history</h3><p>Verified outcomes, refund performance and dispute metrics—not paid ranking.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="topline"><span class="brand">Ethos <b>AI</b></span><span class="section-id">08 / SCOPE</span></div>
+  <div class="eyebrow">Project boundaries</div><h2>A feasible MVP with <span class="accent">responsible limits.</span></h2>
+  <div class="scope-grid" style="margin-top:2vh">
+    <div class="scope in"><h3>In scope — MVP</h3><ul><li>Student, parent and consultancy accounts</li><li>Consultancy comparison and disclosures</li><li>Offer-letter OCR and risk analysis</li><li>Public partnership/source evidence</li><li>Programme and accreditation references</li><li>Application stage tracker</li><li>Encrypted document and receipt vault</li><li>Milestone plan and external escrow status</li><li>Bangla parent summaries</li><li>Dispute evidence PDF/ZIP export</li></ul></div>
+    <div class="scope out"><h3>Out of scope — promises we will not make</h3><ul><li>No guarantee of admission or visa approval</li><li>No claim of official embassy integration</li><li>No final automated “fraud” verdict</li><li>No holding customer funds ourselves</li><li>No replacement for lawyers or regulators</li><li>No visa filing on behalf of students</li><li>No scraping behind restricted portals</li><li>No public exposure of student documents</li><li>No sponsored ranking hidden from users</li><li>No automatic dispute adjudication</li></ul></div>
+  </div>
+</section>
+
+<section class="slide soft">
+  <div class="topline"><span class="brand">Ethos <b>AI</b></span><span class="section-id">09 / FEATURES</span></div>
+  <div class="eyebrow">Feature map</div><h2>Trust, workflow and evidence—not another directory.</h2>
+  <table class="table">
+    <thead><tr><th>Module</th><th>Student value</th><th>Consultancy value</th><th>AI / automation</th></tr></thead>
+    <tbody>
+      <tr><td class="strong">Profile & comparison</td><td>Clear services, fees, refund terms and verified evidence</td><td>Professional profile and trust history</td><td>Normalize pricing and summarize policies</td></tr>
+      <tr><td class="strong">Offer-letter check</td><td>See inconsistencies before paying</td><td>Prove legitimate documents faster</td><td>OCR, domain/format checks, suspicious phrase detection</td></tr>
+      <tr><td class="strong">Application workspace</td><td>One timeline for tasks, files and deadlines</td><td>Structured case management</td><td>Deadline extraction and parent summaries</td></tr>
+      <tr><td class="strong">Milestone payment</td><td>Limit upfront loss</td><td>Get paid for completed deliverables</td><td>Evidence completeness and anomaly alerts</td></tr>
+      <tr><td class="strong">Dispute package</td><td>Export organized proof for refund/complaint</td><td>Respond with a complete audit trail</td><td>Timeline construction and issue summary</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="slide">
+  <div class="topline"><span class="brand">Ethos <b>AI</b></span><span class="section-id">10 / USER JOURNEY</span></div>
+  <div class="eyebrow">End-to-end workflow</div><h2>Verify → agree → track → release.</h2>
+  <div class="flow" style="margin-top:2vh">
+    <div class="step"><div class="n">A</div><h3>Create case</h3><p>Student adds target country, intake, university and budget.</p></div>
+    <div class="step"><div class="n">B</div><h3>Compare</h3><p>Shortlist consultancies by service, verified evidence and terms.</p></div>
+    <div class="step"><div class="n">C</div><h3>Verify</h3><p>Upload offer letter; system performs checks and routes uncertainty to reviewer.</p></div>
+    <div class="step"><div class="n">D</div><h3>Set milestones</h3><p>Both parties accept deliverables, deadlines, payment and refund rules.</p></div>
+    <div class="step"><div class="n">E</div><h3>Execute</h3><p>Consultancy submits evidence; student sees status and parent digest.</p></div>
+    <div class="step"><div class="n">F</div><h3>Close / dispute</h3><p>Approve release, request revision, or export the evidence package.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="topline"><span class="brand">Ethos <b>AI</b></span><span class="section-id">11 / SEQUENCE</span></div>
+  <div class="eyebrow">Sequence diagram</div><h2>Offer verification + milestone release</h2>
+  <div class="diagram-wrap">
+  <svg class="diagram" viewBox="0 0 1400 620" role="img" aria-label="Sequence diagram for Ethos AI">
+    <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#7e9a96"/></marker><marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#4779cf"/></marker></defs>
+    <g>
+      <rect x="30" y="20" width="145" height="48" rx="12" class="svg-teal"/><text x="102" y="50" text-anchor="middle" class="svg-title">Student</text>
+      <rect x="230" y="20" width="145" height="48" rx="12" class="svg-blue"/><text x="302" y="50" text-anchor="middle" class="svg-title">Web App</text>
+      <rect x="430" y="20" width="165" height="48" rx="12" class="svg-box"/><text x="512" y="50" text-anchor="middle" class="svg-title">Verify API</text>
+      <rect x="650" y="20" width="150" height="48" rx="12" class="svg-amber"/><text x="725" y="50" text-anchor="middle" class="svg-title">AI Worker</text>
+      <rect x="855" y="20" width="160" height="48" rx="12" class="svg-box"/><text x="935" y="50" text-anchor="middle" class="svg-title">Source Check</text>
+      <rect x="1070" y="20" width="140" height="48" rx="12" class="svg-red"/><text x="1140" y="50" text-anchor="middle" class="svg-title">Reviewer</text>
+      <rect x="1255" y="20" width="125" height="48" rx="12" class="svg-dark"/><text x="1317" y="50" text-anchor="middle" class="svg-title svg-white">Escrow</text>
+      <g stroke="#c9d6d4" stroke-width="2" stroke-dasharray="6 5">
+        <line x1="102" y1="75" x2="102" y2="590"/><line x1="302" y1="75" x2="302" y2="590"/><line x1="512" y1="75" x2="512" y2="590"/><line x1="725" y1="75" x2="725" y2="590"/><line x1="935" y1="75" x2="935" y2="590"/><line x1="1140" y1="75" x2="1140" y2="590"/><line x1="1317" y1="75" x2="1317" y2="590"/>
+      </g>
+      <g class="svg-text">
+        <line x1="102" y1="105" x2="302" y2="105" class="svg-line-blue"/><text x="200" y="96" text-anchor="middle">Upload offer letter</text>
+        <line x1="302" y1="150" x2="512" y2="150" class="svg-line-blue"/><text x="407" y="141" text-anchor="middle">Create verification request</text>
+        <line x1="512" y1="195" x2="725" y2="195" class="svg-line-blue"/><text x="618" y="186" text-anchor="middle">Scan, OCR, normalize</text>
+        <line x1="725" y1="240" x2="935" y2="240" class="svg-line"/><text x="830" y="231" text-anchor="middle">Check domains, programme, sources</text>
+        <line x1="935" y1="280" x2="725" y2="280" class="svg-line"/><text x="830" y="271" text-anchor="middle">Evidence + mismatches</text>
+        <line x1="725" y1="325" x2="1140" y2="325" class="svg-line"/><text x="932" y="316" text-anchor="middle">Route ambiguous/high-risk case</text>
+        <line x1="1140" y1="365" x2="512" y2="365" class="svg-line"/><text x="826" y="356" text-anchor="middle">Reviewer decision + notes</text>
+        <line x1="512" y1="405" x2="302" y2="405" class="svg-line"/><text x="407" y="396" text-anchor="middle">Explainable report</text>
+        <line x1="302" y1="445" x2="102" y2="445" class="svg-line"/><text x="200" y="436" text-anchor="middle">Show evidence and confidence</text>
+        <line x1="102" y1="500" x2="1317" y2="500" class="svg-line-blue"/><text x="710" y="491" text-anchor="middle">Deposit agreed milestone with regulated partner</text>
+        <line x1="1317" y1="545" x2="302" y2="545" class="svg-line"/><text x="810" y="536" text-anchor="middle">Webhook: deposit funded / release / dispute status</text>
+        <line x1="302" y1="580" x2="102" y2="580" class="svg-line"/><text x="200" y="571" text-anchor="middle">Updated case timeline</text>
+      </g>
+    </g>
+  </svg>
+  </div>
+</section>
+
+<section class="slide soft">
+  <div class="topline"><span class="brand">Ethos <b>AI</b></span><span class="section-id">12 / DATA FLOW</span></div>
+  <div class="eyebrow">Data flow diagram — level 1</div><h2>Every decision leaves an audit trail.</h2>
+  <div class="diagram-wrap">
+  <svg class="diagram" viewBox="0 0 1400 650" role="img" aria-label="Data flow diagram for Ethos AI">
+    <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#7e9a96"/></marker><marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#4779cf"/></marker></defs>
+    <rect x="30" y="90" width="170" height="70" rx="14" class="svg-dark"/><text x="115" y="120" text-anchor="middle" class="svg-title svg-white">Student / Parent</text><text x="115" y="143" text-anchor="middle" class="svg-small svg-white">requests · documents</text>
+    <rect x="30" y="420" width="170" height="70" rx="14" class="svg-dark"/><text x="115" y="451" text-anchor="middle" class="svg-title svg-white">Consultancy</text><text x="115" y="474" text-anchor="middle" class="svg-small svg-white">profile · evidence</text>
+    <rect x="1190" y="90" width="180" height="70" rx="14" class="svg-dark"/><text x="1280" y="120" text-anchor="middle" class="svg-title svg-white">Public Sources</text><text x="1280" y="143" text-anchor="middle" class="svg-small svg-white">domains · accreditation</text>
+    <rect x="1190" y="420" width="180" height="70" rx="14" class="svg-dark"/><text x="1280" y="451" text-anchor="middle" class="svg-title svg-white">Escrow Partner</text><text x="1280" y="474" text-anchor="middle" class="svg-small svg-white">payment status only</text>
+    <rect x="300" y="70" width="230" height="95" rx="16" class="svg-teal"/><text x="415" y="108" text-anchor="middle" class="svg-title">P1 · Profile & Contract</text><text x="415" y="133" text-anchor="middle" class="svg-text">onboarding · terms · comparison</text>
+    <rect x="850" y="70" width="230" height="95" rx="16" class="svg-blue"/><text x="965" y="108" text-anchor="middle" class="svg-title">P2 · Document Verify</text><text x="965" y="133" text-anchor="middle" class="svg-text">OCR · rules · AI · review</text>
+    <rect x="300" y="400" width="230" height="95" rx="16" class="svg-amber"/><text x="415" y="438" text-anchor="middle" class="svg-title">P3 · Application Track</text><text x="415" y="463" text-anchor="middle" class="svg-text">tasks · stages · deadlines</text>
+    <rect x="850" y="400" width="230" height="95" rx="16" class="svg-red"/><text x="965" y="438" text-anchor="middle" class="svg-title">P4 · Milestone & Dispute</text><text x="965" y="463" text-anchor="middle" class="svg-text">evidence · release · export</text>
+    <rect x="585" y="205" width="230" height="55" rx="10" class="svg-box"/><text x="700" y="239" text-anchor="middle" class="svg-title">D1 · Users & Profiles</text>
+    <rect x="585" y="285" width="230" height="55" rx="10" class="svg-box"/><text x="700" y="319" text-anchor="middle" class="svg-title">D2 · Documents & Reports</text>
+    <rect x="585" y="365" width="230" height="55" rx="10" class="svg-box"/><text x="700" y="399" text-anchor="middle" class="svg-title">D3 · Cases & Milestones</text>
+    <rect x="585" y="445" width="230" height="55" rx="10" class="svg-box"/><text x="700" y="479" text-anchor="middle" class="svg-title">D4 · Audit Events</text>
+    <path d="M200 125 H300" class="svg-line-blue"/><path d="M530 110 H850" class="svg-line"/><path d="M1080 110 H1190" class="svg-line"/><path d="M200 455 H300" class="svg-line-blue"/><path d="M530 445 H850" class="svg-line"/><path d="M1080 455 H1190" class="svg-line-blue"/>
+    <path d="M415 165 C420 220 530 230 585 230" class="svg-line"/><path d="M965 165 C950 275 850 310 815 310" class="svg-line"/>
+    <path d="M415 400 C430 370 520 392 585 392" class="svg-line"/><path d="M965 400 C945 380 875 392 815 392" class="svg-line"/>
+    <path d="M700 420 V445" class="svg-line"/>
+  </svg>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="topline"><span class="brand">Ethos <b>AI</b></span><span class="section-id">13 / ARCHITECTURE</span></div>
+  <div class="eyebrow">System architecture</div><h2>Modular services, asynchronous AI, external custody of funds.</h2>
+  <div class="arch">
+    <div class="layer"><div class="layer-label">Clients</div><div class="layer-body"><div class="node teal">Student / Parent PWA</div><div class="node teal">Consultancy Portal</div><div class="node teal">Admin Review Console</div><div class="node teal">Public Profile Pages</div></div></div>
+    <div class="layer"><div class="layer-label">API & Services</div><div class="layer-body"><div class="node blue">Auth + RBAC</div><div class="node blue">Profile & Comparison API</div><div class="node blue">Application / Milestone API</div><div class="node blue">Notification API</div></div></div>
+    <div class="layer"><div class="layer-label">Trust Engine</div><div class="layer-body"><div class="node amber">OCR + Document Parser</div><div class="node amber">Rule / Source Checker</div><div class="node amber">LLM Analysis Worker</div><div class="node amber">Human Review Queue</div></div></div>
+    <div class="layer"><div class="layer-label">Data & External</div><div class="layer-body"><div class="node darkn">PostgreSQL + Audit</div><div class="node darkn">Object Storage + Malware Scan</div><div class="node darkn">Redis / Task Queue</div><div class="node darkn">Escrow + Email/SMS + Public Sources</div></div></div>
+  </div>
+</section>
+
+<section class="slide soft">
+  <div class="topline"><span class="brand">Ethos <b>AI</b></span><span class="section-id">14 / ERD</span></div>
+  <div class="eyebrow">Schema diagram</div><h2>Core entity relationship diagram</h2>
+  <div class="diagram-wrap">
+  <svg class="diagram" viewBox="0 0 1400 680" role="img" aria-label="ERD for Ethos AI">
+    <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#7e9a96"/></marker></defs>
+    <g class="svg-text">
+      <rect x="25" y="40" width="210" height="125" rx="13" class="svg-teal"/><text x="45" y="68" class="svg-title">USER</text><text x="45" y="92">PK user_id · role</text><text x="45" y="113">name · phone · email</text><text x="45" y="134">consent_at · status</text>
+      <rect x="300" y="40" width="230" height="145" rx="13" class="svg-blue"/><text x="320" y="68" class="svg-title">CONSULTANCY</text><text x="320" y="92">PK consultancy_id</text><text x="320" y="113">owner_user_id · name</text><text x="320" y="134">fees · refund_policy</text><text x="320" y="155">verification_status</text>
+      <rect x="600" y="40" width="220" height="145" rx="13" class="svg-box"/><text x="620" y="68" class="svg-title">APPLICATION</text><text x="620" y="92">PK application_id</text><text x="620" y="113">student_id · consultancy_id</text><text x="620" y="134">country · intake · stage</text><text x="620" y="155">created_at · due_at</text>
+      <rect x="895" y="40" width="220" height="145" rx="13" class="svg-amber"/><text x="915" y="68" class="svg-title">MILESTONE</text><text x="915" y="92">PK milestone_id</text><text x="915" y="113">application_id · amount</text><text x="915" y="134">deliverable · status</text><text x="915" y="155">due_at · approved_at</text>
+      <rect x="1180" y="40" width="195" height="145" rx="13" class="svg-red"/><text x="1200" y="68" class="svg-title">PAYMENT_REF</text><text x="1200" y="92">PK payment_id</text><text x="1200" y="113">milestone_id</text><text x="1200" y="134">partner_ref · status</text><text x="1200" y="155">amount · updated_at</text>
+      <rect x="35" y="275" width="230" height="145" rx="13" class="svg-box"/><text x="55" y="303" class="svg-title">DOCUMENT</text><text x="55" y="327">PK document_id</text><text x="55" y="348">application_id · uploader_id</text><text x="55" y="369">type · object_key · hash</text><text x="55" y="390">version · visibility</text>
+      <rect x="335" y="275" width="235" height="145" rx="13" class="svg-amber"/><text x="355" y="303" class="svg-title">VERIFICATION</text><text x="355" y="327">PK verification_id</text><text x="355" y="348">document_id · status</text><text x="355" y="369">risk_score · confidence</text><text x="355" y="390">reviewer_id · decided_at</text>
+      <rect x="640" y="275" width="220" height="145" rx="13" class="svg-blue"/><text x="660" y="303" class="svg-title">SOURCE_EVIDENCE</text><text x="660" y="327">PK evidence_id</text><text x="660" y="348">verification_id · URL</text><text x="660" y="369">check_type · result</text><text x="660" y="390">retrieved_at</text>
+      <rect x="930" y="275" width="220" height="145" rx="13" class="svg-red"/><text x="950" y="303" class="svg-title">DISPUTE</text><text x="950" y="327">PK dispute_id</text><text x="950" y="348">application_id · opened_by</text><text x="950" y="369">reason · status</text><text x="950" y="390">resolution_note</text>
+      <rect x="1195" y="275" width="180" height="145" rx="13" class="svg-box"/><text x="1215" y="303" class="svg-title">MESSAGE</text><text x="1215" y="327">PK message_id</text><text x="1215" y="348">application_id</text><text x="1215" y="369">sender_id · body</text><text x="1215" y="390">sent_at</text>
+      <rect x="475" y="515" width="220" height="125" rx="13" class="svg-dark"/><text x="495" y="543" class="svg-title svg-white">AUDIT_EVENT</text><text x="495" y="567" class="svg-text svg-white">PK event_id · actor_id</text><text x="495" y="588" class="svg-text svg-white">entity_type · entity_id</text><text x="495" y="609" class="svg-text svg-white">action · hash · occurred_at</text>
+      <rect x="760" y="515" width="220" height="125" rx="13" class="svg-teal"/><text x="780" y="543" class="svg-title">PARENT_DIGEST</text><text x="780" y="567">PK digest_id</text><text x="780" y="588">application_id · language</text><text x="780" y="609">summary · generated_at</text>
+      <g class="svg-line"><path d="M235 100 H300"/><path d="M530 110 H600"/><path d="M820 110 H895"/><path d="M1115 110 H1180"/><path d="M710 185 V235 H150 V275"/><path d="M265 345 H335"/><path d="M570 345 H640"/><path d="M750 185 V245 H1040 V275"/><path d="M820 145 C980 210 1190 210 1285 275"/><path d="M585 515 V450 H710 V420"/><path d="M870 515 V450 H750 V420"/></g>
+      <g class="svg-small"><text x="250" y="90">1:N</text><text x="545" y="100">1:N</text><text x="835" y="100">1:N</text><text x="1130" y="100">1:1</text><text x="275" y="335">1:N</text><text x="580" y="335">1:N</text></g>
+    </g>
+  </svg>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="topline"><span class="brand">Ethos <b>AI</b></span><span class="section-id">15 / AI PIPELINE</span></div>
+  <div class="eyebrow">Explainable verification</div><h2>AI proposes signals; evidence and humans decide.</h2>
+  <div class="pipeline">
+    <div class="pipe"><div class="pnum">01</div><h3>Ingest</h3><p>PDF/image upload, file hash, malware scan, page rendering.</p></div>
+    <div class="pipe"><div class="pnum">02</div><h3>Extract</h3><p>OCR names, programme, dates, fees, domains and reference numbers.</p></div>
+    <div class="pipe"><div class="pnum">03</div><h3>Deterministic checks</h3><p>Domain mismatch, invalid dates, missing campus/programme, reused document hash.</p></div>
+    <div class="pipe"><div class="pnum">04</div><h3>Semantic checks</h3><p>Suspicious wording, “100% visa guarantee,” hidden fee/refund clauses.</p></div>
+    <div class="pipe"><div class="pnum">05</div><h3>Source evidence</h3><p>Official university pages, public accreditation references and submitted confirmations.</p></div>
+    <div class="pipe"><div class="pnum">06</div><h3>Review & report</h3><p>Risk level, confidence, reasons, citations and reviewer decision.</p></div>
+  </div>
+  <div class="cards c4" style="margin-top:1.5vh">
+    <div class="card tint"><h3>Low concern</h3><p>No material mismatch found; still verify independently.</p></div>
+    <div class="card amber"><h3>Needs attention</h3><p>Ambiguous evidence or unusual language requires clarification.</p></div>
+    <div class="card red"><h3>High concern</h3><p>Material source/domain/programme inconsistency detected.</p></div>
+    <div class="card blue"><h3>Manual review</h3><p>Image quality, uncommon format or insufficient public evidence.</p></div>
+  </div>
+</section>
+
+<section class="slide soft">
+  <div class="topline"><span class="brand">Ethos <b>AI</b></span><span class="section-id">16 / TECH STACK</span></div>
+  <div class="eyebrow">Implementation choices</div><h2>Practical, scalable and student-buildable.</h2>
+  <div class="stack-grid">
+    <div class="stack-col"><h3>Product layer</h3>
+      <div class="tech"><span class="tech-dot"></span><div><b>Next.js + TypeScript</b><span>Responsive PWA for students, parents and consultants</span></div></div>
+      <div class="tech"><span class="tech-dot"></span><div><b>Tailwind CSS</b><span>Fast, consistent interface implementation</span></div></div>
+      <div class="tech"><span class="tech-dot"></span><div><b>FastAPI + Python</b><span>Typed APIs and direct AI ecosystem access</span></div></div>
+      <div class="tech"><span class="tech-dot"></span><div><b>REST + OpenAPI</b><span>Clear contracts and testable integrations</span></div></div>
+    </div>
+    <div class="stack-col"><h3>Data & intelligence</h3>
+      <div class="tech"><span class="tech-dot"></span><div><b>PostgreSQL</b><span>Users, cases, milestones, disputes and audit events</span></div></div>
+      <div class="tech"><span class="tech-dot"></span><div><b>S3-compatible storage</b><span>Encrypted documents with short-lived signed URLs</span></div></div>
+      <div class="tech"><span class="tech-dot"></span><div><b>Redis + Celery</b><span>Asynchronous OCR, source checks and notifications</span></div></div>
+      <div class="tech"><span class="tech-dot"></span><div><b>PaddleOCR / Tesseract + LLM</b><span>Extraction, clause analysis and Bangla summarization</span></div></div>
+    </div>
+    <div class="stack-col"><h3>Platform & integration</h3>
+      <div class="tech"><span class="tech-dot"></span><div><b>Docker + Nginx</b><span>Portable deployment and reverse proxy</span></div></div>
+      <div class="tech"><span class="tech-dot"></span><div><b>GitHub Actions</b><span>Test, scan, build and deploy pipeline</span></div></div>
+      <div class="tech"><span class="tech-dot"></span><div><b>Prometheus + Grafana / Sentry</b><span>Metrics, traces, errors and alerting</span></div></div>
+      <div class="tech"><span class="tech-dot"></span><div><b>Escrow + email/SMS APIs</b><span>External payment custody and milestone notifications</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide dark grid-bg">
+  <div class="topline"><span class="brand">Ethos <b>AI</b></span><span class="section-id">17 / DEVOPS & SECURITY</span></div>
+  <div class="eyebrow">Operational design</div><h2>Ship safely. Observe continuously. <span class="accent">Protect student data.</span></h2>
+  <div class="flow" style="margin-top:2.2vh">
+    <div class="step" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.15)"><div class="n">COMMIT</div><h3 style="color:white">Git + PR</h3><p style="color:#bdccd5">Branch rules, review, signed commits</p></div>
+    <div class="step" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.15)"><div class="n">VERIFY</div><h3 style="color:white">Test + scan</h3><p style="color:#bdccd5">Unit, API, E2E, SAST, dependency scan</p></div>
+    <div class="step" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.15)"><div class="n">PACKAGE</div><h3 style="color:white">Docker build</h3><p style="color:#bdccd5">Immutable, versioned images</p></div>
+    <div class="step" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.15)"><div class="n">STAGE</div><h3 style="color:white">Migrate + smoke</h3><p style="color:#bdccd5">Ephemeral test data; approval gate</p></div>
+    <div class="step" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.15)"><div class="n">DEPLOY</div><h3 style="color:white">Rolling release</h3><p style="color:#bdccd5">Health checks, rollback, change log</p></div>
+    <div class="step" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.15)"><div class="n">OBSERVE</div><h3 style="color:white">Metrics + alerts</h3><p style="color:#bdccd5">Latency, errors, queue depth, AI drift</p></div>
+  </div>
+  <div class="cards c4" style="margin-top:1.7vh">
+    <div class="card"><h3>Access</h3><p>RBAC, MFA for reviewers, rate limits and session revocation.</p></div>
+    <div class="card"><h3>Documents</h3><p>Encryption at rest/transit, malware scan, PII masking and signed URLs.</p></div>
+    <div class="card"><h3>Integrity</h3><p>File hashes, append-only audit events and webhook signature checks.</p></div>
+    <div class="card"><h3>Governance</h3><p>Consent, retention schedule, appeal path and human review for adverse flags.</p></div>
+  </div>
+</section>
+
+<section class="slide soft">
+  <div class="topline"><span class="brand">Ethos <b>AI</b></span><span class="section-id">18 / ROADMAP</span></div>
+  <div class="eyebrow">12-week delivery plan</div><h2>Build, validate and measure.</h2>
+  <div class="timeline">
+    <div class="phase"><div class="week">WEEKS 1–2</div><h3>Discovery</h3><p>15 student/parent interviews, 5 consultancy interviews, workflow and risk mapping.</p></div>
+    <div class="phase"><div class="week">WEEKS 3–4</div><h3>Foundation</h3><p>Auth, roles, profile comparison, application case and secure uploads.</p></div>
+    <div class="phase"><div class="week">WEEKS 5–7</div><h3>Trust engine</h3><p>OCR, rules, source evidence, reviewer queue and verification report.</p></div>
+    <div class="phase"><div class="week">WEEKS 8–10</div><h3>Workflow</h3><p>Stages, milestones, notifications, parent digest and payment status integration.</p></div>
+    <div class="phase"><div class="week">WEEKS 11–12</div><h3>Pilot & demo</h3><p>Usability test, security review, model evaluation, monitoring and final pitch.</p></div>
+  </div>
+  <div class="cards c4" style="margin-top:1.5vh">
+    <div class="card"><h3>≥90%</h3><p>OCR field extraction accuracy on clean sample letters</p></div>
+    <div class="card"><h3>&lt;5 min</h3><p>Median automated report time before manual review</p></div>
+    <div class="card"><h3>≥80 SUS</h3><p>Target usability score for student workflow</p></div>
+    <div class="card"><h3>Explain 100%</h3><p>Every adverse risk flag includes a reason and evidence path</p></div>
+  </div>
+</section>
+
+</div>
+<div class="nav"><div class="dots" id="dots"></div></div>
+<div class="controls"><button class="ctrl" id="prev" aria-label="Previous slide">←</button><button class="ctrl" id="next" aria-label="Next slide">→</button></div>
+<div class="counter" id="counter">01 / 19</div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let current=0;
+const dotsEl=document.getElementById('dots'),counter=document.getElementById('counter');
+slides.forEach((_,i)=>{const b=document.createElement('button');b.className='dot'+(i===0?' active':'');b.setAttribute('aria-label','Go to slide '+(i+1));b.onclick=()=>go(i);dotsEl.appendChild(b)});
+const dots=[...document.querySelectorAll('.dot')];
+function go(i){current=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,j)=>s.classList.toggle('active',j===current));dots.forEach((d,j)=>d.classList.toggle('active',j===current));counter.textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0')}
+function next(){go(current+1)}function prev(){go(current-1)}
+document.getElementById('next').onclick=next;document.getElementById('prev').onclick=prev;
+window.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();next()}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev()}if(e.key==='Home')go(0);if(e.key==='End')go(slides.length-1);if(e.key==='Escape')window.parent.postMessage({type:'close-fullscreen'},'*')});
+window.addEventListener('message',e=>{if(e.data&&e.data.type==='navigate'){e.data.direction==='next'?next():prev()}});
+let sx=0,sy=0;window.addEventListener('touchstart',e=>{sx=e.changedTouches[0].screenX;sy=e.changedTouches[0].screenY},{passive:true});window.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-sx,dy=e.changedTouches[0].screenY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){dx<0?next():prev()}},{passive:true});
+</script>
+<script>
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape' && window.parent !== window) {
+    window.parent.postMessage({ type: 'close-fullscreen' }, '*');
+  }
+});
+</script>
+<!-- broken-img-handler -->
+<script>
+(function(){
+  if(window.__brokenImgHandler)return;
+  window.__brokenImgHandler=true;
+  var MAX=5,DELAYS=[2000,4000,8000,16000,32000];
+  document.addEventListener('error',function(e){
+    var img=e.target;
+    if(!img||img.tagName!=='IMG')return;
+    var liveSrc=img.getAttribute('src');
+    var src=img.dataset.haOriginalSrc||liveSrc;
+    if(!src)return;
+    if(img.dataset.haOriginalSrc&&liveSrc&&liveSrc!==img.dataset.haOriginalSrc&&liveSrc.indexOf('_r=')<0){src=liveSrc;img.dataset.haOriginalSrc=src;img.dataset.haRetryCount='0'}
+    else if(!img.dataset.haOriginalSrc){img.dataset.haOriginalSrc=src}
+    var attempt=parseInt(img.dataset.haRetryCount||'0',10);
+    if(img.dataset.haPhId){var old=document.getElementById(img.dataset.haPhId);if(old)old.remove()}
+    var ph=document.createElement('div');
+    ph.className='ha-img-placeholder'+(attempt>=MAX?' ha-failed':'');
+    ph.id='ha-ph-'+Math.random().toString(36).slice(2,9);
+    var w=img.getAttribute('width');var h=img.getAttribute('height');
+    if(w)ph.style.width=w+(isNaN(Number(w))?'':'px');
+    else if(img.style.width)ph.style.width=img.style.width;
+    else if(img.width>1)ph.style.width=img.width+'px';
+    if(h)ph.style.height=h+(isNaN(Number(h))?'':'px');
+    else if(img.style.height)ph.style.height=img.style.height;
+    else if(img.height>1)ph.style.height=img.height+'px';
+    ph.textContent=attempt>=MAX?'Image unavailable':'Loading image\u2026';
+    img.dataset.haPhId=ph.id;
+    if(img.dataset.haOrigDisplay==null)img.dataset.haOrigDisplay=img.style.display||'';
+    img.style.display='none';
+    img.insertAdjacentElement('afterend',ph);
+    if(attempt<MAX){
+      img.dataset.haRetryCount=String(attempt+1);
+      setTimeout(function(){
+        if(!img.isConnected)return;
+        if(img.dataset.haOriginalSrc!==src)return;
+        if(img.complete&&img.naturalWidth>0)return;
+        var curSrc=img.getAttribute('src');
+        if(curSrc&&curSrc.indexOf(src)!==0)return;
+        var fresh=src+(src.indexOf('?')>=0?'&':'?')+'_r='+(attempt+1)+'_'+Date.now();
+        img.src=fresh;
+      },DELAYS[attempt]);
+    }
+  },true);
+  document.addEventListener('load',function(e){
+    var img=e.target;
+    if(!img||img.tagName!=='IMG')return;
+    if(img.dataset.haPhId){
+      var ph=document.getElementById(img.dataset.haPhId);
+      if(ph)ph.remove();
+      delete img.dataset.haPhId;
+      img.style.display=img.dataset.haOrigDisplay||'';
+      delete img.dataset.haOrigDisplay;
+      delete img.dataset.haOriginalSrc;
+      delete img.dataset.haRetryCount;
+    }
+  },true);
+})();
+</script>
+</body>
+</html>
